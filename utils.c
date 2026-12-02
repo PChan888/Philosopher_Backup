@@ -1,4 +1,4 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
@@ -6,9 +6,9 @@
 /*   By: kai <kai@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/06 16:59:46 by kai               #+#    #+#             */
-/*   Updated: 2026/07/06 16:59:47 by kai              ###   ########.fr       */
+/*   Updated: 2026/10/25 10:16:52 by kai              ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #include "philo.h"
 
@@ -26,15 +26,15 @@ long	ft_atol(const char *str)
 	while (str[i] >= '0' && str[i] <= '9')
 	{
 		n = n * 10 + (str[i] - '0');
-		if (n > 2147483647)
-			return (2147483648);
+		if (n > INT_MAX)
+			return ((long)INT_MAX + 1);
 		i++;
 	}
 	return (n);
 }
 
 /*
-** Returns the current time in milliseconds.
+** Returns the current time in milliseconds. Default was EX: 1792937182.184450
 */
 long	get_time_ms(void)
 {
@@ -45,10 +45,10 @@ long	get_time_ms(void)
 }
 
 /*
-** Sleeps for `ms` milliseconds in small slices so the philosopher can
-** react quickly when the simulation stops (plain usleep would keep a
-** dead table waiting).
+** sleeps/waits for `ms` milliseconds in small micro sec (200) slices
+** so the philosopher can react quickly when the simulation stops.
 */
+// used by eat sleep and think for progressing through time
 void	ft_usleep(long ms, t_data *data)
 {
 	long	end;

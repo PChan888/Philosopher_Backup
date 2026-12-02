@@ -1,4 +1,4 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
@@ -6,9 +6,9 @@
 /*   By: kai <kai@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/06 16:59:46 by kai               #+#    #+#             */
-/*   Updated: 2026/07/06 16:59:47 by kai              ###   ########.fr       */
+/*   Updated: 2026/10/16 11:14:59 by kai              ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #include "philo.h"
 
@@ -64,6 +64,24 @@ static int	init_philos(t_data *data)
 	}
 	return (1);
 }
+/*
+** Destroys every mutex and frees forks allocated memory.
+*/
+void	free_fork(t_data *data)
+{
+	int	i;
+
+	if (data->forks)
+	{
+		i = 0;
+		while (i < data->nb_philos)
+		{
+			pthread_mutex_destroy(&data->forks[i]);
+			i++;
+		}
+		free(data->forks);
+	}
+}
 
 /*
 ** Parses the program arguments and initialises every mutex and
@@ -80,39 +98,109 @@ int	init_data(t_data *data, int argc, char **argv)
 		data->must_eat = (int)ft_atol(argv[5]);
 	data->stopped = 0;
 	data->philos = NULL;
-	if (!init_forks(data))
-		return (0);
-	if (pthread_mutex_init(&data->print_lock, NULL) != 0
-		|| pthread_mutex_init(&data->meal_lock, NULL) != 0
-		|| pthread_mutex_init(&data->stop_lock, NULL) != 0)
-		return (0);
-	if (!init_philos(data))
+	data->print_ready = (pthread_mutex_init(&data->print_lock, NULL) == 0);
+	data->meal_ready = (pthread_mutex_init(&data->meal_lock, NULL) == 0);
+	data->stop_ready = (pthread_mutex_init(&data->stop_lock, NULL) == 0);
+	if (!init_forks(data) || !init_philos(data))
 	{
 		free_data(data);
 		return (0);
 	}
 	return (1);
 }
-
-/*
-** Destroys every mutex and frees all allocated memory.
-*/
-void	free_data(t_data *data)
+void	free_data(t_data  *data)
 {
-	int	i;
-
-	if (data->forks)
-	{
-		i = 0;
-		while (i < data->nb_philos)
-		{
-			pthread_mutex_destroy(&data->forks[i]);
-			i++;
-		}
-		free(data->forks);
-	}
-	pthread_mutex_destroy(&data->print_lock);
-	pthread_mutex_destroy(&data->meal_lock);
-	pthread_mutex_destroy(&data->stop_lock);
+	if (data->print_ready)
+		pthread_mutex_destroy(&data->print_lock);
+	if (data->meal_ready)
+		pthread_mutex_destroy(&data->meal_lock);
+	if (data->stop_ready)
+		pthread_mutex_destroy(&data->stop_lock);
+	free_fork(data);
 	free(data->philos);
 }
+
+// int	init_locks(t_data *data)
+// {
+// 	if (pthread_mutex_init(&data->print_lock, NULL) != 0)
+// 		return(0);
+// 	if (pthread_mutex_init(&data->meal_lock, NULL) != 0)
+// 	{
+// 		free_print(data);
+// 		return(0);
+// 	}	
+// 	if (pthread_mutex_init(&data->stop_lock, NULL) != 0)
+// 	{
+// 		free_meal(data);
+// 		return (0);
+// 	}
+// 	if (!init_forks(data))
+// 	{
+// 		free_fork(data);
+// 		return (0);
+// 	}
+// 	if (!init_philos(data))
+// 	{
+// 		free_fork(data);
+// 		return (0);
+// 	}
+// 	return (1);
+// }
+
+// /*
+// ** Parses the program arguments and initialises every mutex and
+// ** philosopher used by the simulation.
+// */
+// int	init_data(t_data *data, int argc, char **argv)
+// {
+// 	data->nb_philos = (int)ft_atol(argv[1]);
+// 	data->time_to_die = ft_atol(argv[2]);
+// 	data->time_to_eat = ft_atol(argv[3]);
+// 	data->time_to_sleep = ft_atol(argv[4]);
+// 	data->must_eat = -1;
+// 	if (argc == 6)
+// 		data->must_eat = (int)ft_atol(argv[5]);
+// 	data->stopped = 0;
+// 	data->philos = NULL;
+// 	if (!init_locks(data))
+// 		return(0);
+// 	return(1);
+// }
+
+// /*
+// ** Destroys every mutex and frees forks allocated memory.
+// */
+// void	free_fork(t_data *data)
+// {
+// 	int	i;
+
+// 	if (data->forks)
+// 	{
+// 		i = 0;
+// 		while (i < data->nb_philos)
+// 		{
+// 			pthread_mutex_destroy(&data->forks[i]);
+// 			i++;
+// 		}
+// 		free(data->forks);
+// 	}
+// 	free_meal(data);
+// 	pthread_mutex_destroy(&data->stop_lock);
+// }
+
+// void	free_data(t_data  *data)
+// {
+// 	free_fork(data);
+// 	free(data->philos);
+// }
+
+// void	free_print(t_data *data)	
+// {
+// 	pthread_mutex_destroy(&data->print_lock);
+// }
+
+// void	free_meal(t_data *data)
+// {
+// 	free_print(data);
+// 	pthread_mutex_destroy(&data->meal_lock);
+// }

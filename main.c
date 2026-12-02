@@ -1,4 +1,4 @@
-/* ************************************************************************** */
+/******************************************************************************/
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
@@ -6,9 +6,9 @@
 /*   By: kai <kai@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/06 16:59:46 by kai               #+#    #+#             */
-/*   Updated: 2026/07/06 16:59:47 by kai              ###   ########.fr       */
+/*   Updated: 2026/10/04 05:15:02 by kai              ###   ########.fr       */
 /*                                                                            */
-/* ************************************************************************** */
+/******************************************************************************/
 
 #include "philo.h"
 
@@ -32,7 +32,7 @@ static int	is_number(char *str)
 }
 
 /*
-** Validates argument count, format and value ranges before starting.
+** Validates argument count, format and value ranges before starting. 
 */
 static int	check_args(int argc, char **argv)
 {
