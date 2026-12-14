@@ -1,4 +1,4 @@
-/******************************************************************************/
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
@@ -6,9 +6,9 @@
 /*   By: kai <kai@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/06 16:59:46 by kai               #+#    #+#             */
-/*   Updated: 2026/10/04 05:15:02 by kai              ###   ########.fr       */
+/*   Updated: 2026/12/12 17:38:39 by kai              ###   ########.fr       */
 /*                                                                            */
-/******************************************************************************/
+/* ************************************************************************** */
 
 #include "philo.h"
 
@@ -34,6 +34,7 @@ static int	is_number(char *str)
 /*
 ** Validates argument count, format and value ranges before starting. 
 */
+//
 static int	check_args(int argc, char **argv)
 {
 	int	i;
@@ -64,7 +65,7 @@ static int	check_args(int argc, char **argv)
 /*
 ** Waits for the first `count` philosopher threads to finish.
 */
-static void	join_philos(t_data *data, int count)
+static void	join_philos(t_data *data, int count)   
 {
 	int	i;
 
@@ -80,6 +81,10 @@ static void	join_philos(t_data *data, int count)
 ** Launches one thread per philosopher, runs the monitor loop in the
 ** main thread, then waits for every philosopher to finish.
 */
+// get time for start time cause simu is approved for starting
+// if i has not reached philo #
+// set last meal to start time
+// 
 static int	start_simulation(t_data *data)
 {
 	int	i;

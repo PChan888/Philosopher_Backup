@@ -1,0 +1,19 @@
+{
+  ".": [
+    ".claude",
+    ".git",
+    "scratch",
+    ".gitignore",
+    "Makefile",
+    "main.c",
+    "init.c",
+    "utils.c",
+    "routine.c",
+    "monitor.c",
+    "philo.h",
+    "philo_guide.html",
+    "philo_study_guide.html",
+    "README.md",
+    ".vscode"
+  ]
+}

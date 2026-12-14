@@ -6,7 +6,7 @@
 /*   By: kai <kai@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/06 16:59:46 by kai               #+#    #+#             */
-/*   Updated: 2026/11/30 06:56:23 by kai              ###   ########.fr       */
+/*   Updated: 2026/12/14 18:08:01 by kai              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,7 @@ void	*routine(void *arg)
 			break ;
 		print_status(philo, "is sleeping");
 		ft_usleep(philo->data->time_to_sleep, philo->data);
-//		smart_think(philo);
+		print_status(philo, "is sleeping");
 	}
 	return (NULL);
 }

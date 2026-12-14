@@ -1,4 +1,4 @@
-/******************************************************************************/
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
@@ -6,9 +6,9 @@
 /*   By: kai <kai@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/06 16:59:46 by kai               #+#    #+#             */
-/*   Updated: 2026/10/25 10:16:52 by kai              ###   ########.fr       */
+/*   Updated: 2026/12/13 20:33:45 by kai              ###   ########.fr       */
 /*                                                                            */
-/******************************************************************************/
+/* ************************************************************************** */
 
 #include "philo.h"
 
@@ -47,6 +47,7 @@ long	get_time_ms(void)
 /*
 ** sleeps/waits for `ms` milliseconds in small micro sec (200) slices
 ** so the philosopher can react quickly when the simulation stops.
+** also verifies if died
 */
 // used by eat sleep and think for progressing through time
 void	ft_usleep(long ms, t_data *data)

@@ -1,4 +1,4 @@
-/******************************************************************************/
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
@@ -6,9 +6,9 @@
 /*   By: kai <kai@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/06 16:59:46 by kai               #+#    #+#             */
-/*   Updated: 2026/10/16 11:14:59 by kai              ###   ########.fr       */
+/*   Updated: 2026/12/03 15:42:59 by kai              ###   ########.fr       */
 /*                                                                            */
-/******************************************************************************/
+/* ************************************************************************** */
 
 #include "philo.h"
 
@@ -64,6 +64,7 @@ static int	init_philos(t_data *data)
 	}
 	return (1);
 }
+
 /*
 ** Destroys every mutex and frees forks allocated memory.
 */
@@ -108,7 +109,8 @@ int	init_data(t_data *data, int argc, char **argv)
 	}
 	return (1);
 }
-void	free_data(t_data  *data)
+
+void	free_data(t_data	*data)
 {
 	if (data->print_ready)
 		pthread_mutex_destroy(&data->print_lock);
